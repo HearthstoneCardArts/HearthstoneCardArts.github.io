@@ -268,10 +268,15 @@ function findCardArt(cardName, locale = currentLocale) {
       const rarityDisplay = rarity.charAt(0).toUpperCase() + rarity.slice(1);
       const englishCard = cardsByLocale.enUS.find(englishCard => englishCard.id === card.id);
       const fullArtName = (englishCard ? englishCard.name : cardNameStr).replace(/:/g, '-').replace(/ /g, '_');
-      const fullArtUrl = `https://hearthstone.wiki.gg/images/${encodeURIComponent(fullArtName)}_full.jpg?format=original`;
+      const fullArtFile = card.set === 'HERO_SKINS' || card.set === 'WONDERS' ? `${card.id}_art.jpg` : `${fullArtName}_full.jpg`;
+      const fullArtUrl = `https://hearthstone.wiki.gg/images/${encodeURIComponent(fullArtFile)}?format=original`;
+      const fallbackArtUrl = card.set === 'HERO_SKINS'
+        ? `https://art.hearthstonejson.com/v1/orig/${card.id}.png`
+        : `https://hearthstone.wiki.gg/images/${encodeURIComponent(fullArtName)}_full.jpg?format=original`;
       matches.push({
         previewUrl: fullArtUrl,
         fullUrl: fullArtUrl,
+        fallbackArtUrl: fallbackArtUrl,
         setLogoUrl: setLogos[card.set] ? `https://hearthstone.wiki.gg/images/${encodeURIComponent(setLogos[card.set])}?format=original` : '',
         setLogoIsIcon: card.set === 'WONDERS' || card.set === 'HERO_SKINS' || card.set === 'CORE' || card.set === 'CORE_HIDDEN' || card.set === 'LEGACY',
         setTooltip: card.set === 'WONDERS' ? 'Twist' : artType,
@@ -396,6 +401,14 @@ function showArt(artDataArray) {
       <a href="${data.fullUrl}" target="_blank" rel="noopener" class="art-link">Open in new tab</a>
     `;
     artResult.appendChild(wrapper);
+    const previewImage = wrapper.querySelector('.art-image');
+    const useFallbackArt = () => {
+      if (previewImage.src === data.fallbackArtUrl) return;
+      previewImage.src = data.fallbackArtUrl;
+      wrapper.querySelector('.art-link').href = data.fallbackArtUrl;
+    };
+    previewImage.addEventListener('error', useFallbackArt);
+    if (previewImage.complete && previewImage.naturalWidth === 0) useFallbackArt();
     wrapper.querySelectorAll('.art-set-image, .art-rarity-image').forEach(image => {
       const showImage = () => image.parentElement.classList.add('has-image');
       image.addEventListener('load', showImage);
