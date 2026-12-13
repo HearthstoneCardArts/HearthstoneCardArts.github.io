@@ -280,7 +280,7 @@ function showArt(artDataArray) {
       <div class="art-type">${data.artType}</div>
       <div class="art-artist">${data.artist}</div>
       <div class="art-rarity rarity-${data.rarity}">${data.rarityDisplay}</div>
-      <a href="${data.fullUrl}" target="_blank" rel="noopener noreferrer" class="art-link">Open in new tab</a>
+      <a href="${data.fullUrl}" target="_blank" rel="noopener" class="art-link">Open in new tab</a>
     `;
     artResult.appendChild(wrapper);
   });
