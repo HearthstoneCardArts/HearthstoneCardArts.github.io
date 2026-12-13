@@ -95,6 +95,7 @@ const setLogos = {
   ICECROWN: 'Knights_of_the_Frozen_Throne_logo.png',
   ISLAND_VACATION: 'VAC_Logo.png',
   KARA: 'One_Night_in_Karazhan_logo.png',
+  LEGACY: 'Hall_of_Fame_-_SVG_logo.svg',
   LOE: 'The_League_of_Explorers_logo.png',
   LOOTAPALOOZA: 'Kobolds_and_Catacombs_logo.png',
   NAXX: 'Curse_of_Naxxramas_logo.png',
@@ -271,7 +272,7 @@ function findCardArt(cardName, locale = currentLocale) {
         previewUrl: `https://art.hearthstonejson.com/v1/512x/${card.id}.jpg`,  // search shows 512x resolution card
         fullUrl: `https://hearthstone.wiki.gg/images/${encodeURIComponent(fullArtName)}_full.jpg?format=original`, // Open in new tab opens original resolution
         setLogoUrl: setLogos[card.set] ? `https://hearthstone.wiki.gg/images/${encodeURIComponent(setLogos[card.set])}?format=original` : '',
-        setLogoIsIcon: card.set === 'WONDERS' || card.set === 'HERO_SKINS' || card.set === 'CORE' || card.set === 'CORE_HIDDEN',
+        setLogoIsIcon: card.set === 'WONDERS' || card.set === 'HERO_SKINS' || card.set === 'CORE' || card.set === 'CORE_HIDDEN' || card.set === 'LEGACY',
         setTooltip: card.set === 'WONDERS' ? 'Twist' : artType,
         rarityIconUrl: `https://hearthstone.wiki.gg/images/${rarity === 'free' ? 'Common' : rarityDisplay}.png?format=original`,
         actualName: cardNameStr,
