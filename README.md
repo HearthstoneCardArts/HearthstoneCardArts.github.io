@@ -8,5 +8,5 @@ Q: What do the images below the card name mean?<br>
 A: The expansion logo and rarity rhombus identify the card's set and rarity. The artist is credited below them. Text is shown when an image is unavailable.
 <br><br>
 
-<sub>Card data is obtained through [HearthstoneJSON](https://api.hearthstonejson.com/v1/); full-resolution artwork is provided by [Hearthstone Wiki](https://hearthstone.wiki.gg/).<br>
+<sub>Card data is obtained through [HearthstoneJSON](https://api.hearthstonejson.com/v1/); artwork is provided by [Hearthstone Wiki](https://hearthstone.wiki.gg/).<br>
 This project is not affiliated with Blizzard and no profit is made</sub>

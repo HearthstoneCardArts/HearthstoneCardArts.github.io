@@ -268,9 +268,10 @@ function findCardArt(cardName, locale = currentLocale) {
       const rarityDisplay = rarity.charAt(0).toUpperCase() + rarity.slice(1);
       const englishCard = cardsByLocale.enUS.find(englishCard => englishCard.id === card.id);
       const fullArtName = (englishCard ? englishCard.name : cardNameStr).replace(/:/g, '-').replace(/ /g, '_');
+      const fullArtUrl = `https://hearthstone.wiki.gg/images/${encodeURIComponent(fullArtName)}_full.jpg?format=original`;
       matches.push({
-        previewUrl: `https://art.hearthstonejson.com/v1/512x/${card.id}.jpg`,  // search shows 512x resolution card
-        fullUrl: `https://hearthstone.wiki.gg/images/${encodeURIComponent(fullArtName)}_full.jpg?format=original`, // Open in new tab opens original resolution
+        previewUrl: fullArtUrl,
+        fullUrl: fullArtUrl,
         setLogoUrl: setLogos[card.set] ? `https://hearthstone.wiki.gg/images/${encodeURIComponent(setLogos[card.set])}?format=original` : '',
         setLogoIsIcon: card.set === 'WONDERS' || card.set === 'HERO_SKINS' || card.set === 'CORE' || card.set === 'CORE_HIDDEN' || card.set === 'LEGACY',
         setTooltip: card.set === 'WONDERS' ? 'Twist' : artType,
