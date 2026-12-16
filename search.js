@@ -180,7 +180,7 @@ function getQueryParam(name) {
 
 async function fetchCardsData(locale = 'enUS') {
   try {
-    const response = await fetch((`locales/${locale}/cards.collectible.json`));
+    const response = await fetch(`locales/${locale}.json`);
     // if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     cardsByLocale[locale] = data;
